@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   BicaraLink — Design System
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --bg-primary:    #0A0A0A;
+    --bg-secondary:  #111111;
+    --bg-tertiary:   #1A1A1A;
+    --bg-card:       rgba(255, 255, 255, 0.04);
+    --accent-blue:   #4F8EF7;
+    --accent-teal:   #00D9C0;
+    --accent-amber:  #F5A623;
+    --accent-red:    #FF5A5A;
+    --accent-green:  #34D399;
+    --text-primary:  #F0F0F0;
+    --text-secondary:#C0C0C0;
+    --text-muted:    #8A8A8A;
+    --glass-border:  rgba(255, 255, 255, 0.08);
+    --glass-shadow:  0 8px 32px rgba(0, 0, 0, 0.6);
+    --radius-card:   24px;
+    --radius-btn:    12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  #app {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(79, 142, 247, 0.3);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+@layer components {
+  /* ── Glassmorphism 2.0 ─────────────────────────────────── */
+  .glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(79, 142, 247, 0.3);
+    box-shadow: 0 12px 48px rgba(79, 142, 247, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* ── Buttons ───────────────────────────────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--accent-blue), #6B63FF);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(79, 142, 247, 0.35);
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(79, 142, 247, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-btn);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 90, 90, 0.12);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 90, 90, 0.3);
+    border-radius: var(--radius-btn);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .btn-danger:hover {
+    background: rgba(255, 90, 90, 0.2);
+  }
+
+  /* ── Confidence Badge ──────────────────────────────────── */
+  .badge-confidence {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .badge-high {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--accent-green);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  .badge-mid {
+    background: rgba(245, 166, 35, 0.15);
+    color: var(--accent-amber);
+    border: 1px solid rgba(245, 166, 35, 0.3);
+  }
+
+  .badge-low {
+    background: rgba(255, 90, 90, 0.15);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 90, 90, 0.3);
+  }
+
+  /* ── Gradient Text ─────────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-amber {
+    background: linear-gradient(135deg, var(--accent-amber), #FF8A00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Status Dot ────────────────────────────────────────── */
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .status-dot.active {
+    background: var(--accent-green);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    animation: pulse-green 2s infinite;
+  }
+
+  .status-dot.inactive {
+    background: var(--text-muted);
+  }
+
+  /* ── Noise Texture ─────────────────────────────────────── */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+  }
+
+  /* ── Camera Feed ───────────────────────────────────────── */
+  .camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transform: scaleX(-1); /* Mirror for selfie view */
+  }
+
+  /* ── Waveform bars ─────────────────────────────────────── */
+  .waveform-bar {
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-teal));
+  }
+
+  /* ── Scrollbar for translation area ──────────────────────*/
+  .translation-scroll {
+    overflow-y: auto;
+    max-height: 200px;
+  }
+}
+
+@layer utilities {
+  /* ── Animations ────────────────────────────────────────── */
+  @keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.6); }
+    50%       { box-shadow: 0 0 16px rgba(52, 211, 153, 0.9); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes scan-line {
+    0%   { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg,
+      rgba(255,255,255,0.0) 25%,
+      rgba(255,255,255,0.06) 50%,
+      rgba(255,255,255,0.0) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* ── Grid background ───────────────────────────────────── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ── Glow effects ──────────────────────────────────────── */
+  .glow-blue {
+    box-shadow: 0 0 30px rgba(79, 142, 247, 0.2);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 30px rgba(0, 217, 192, 0.2);
+  }
+
+  /* ── Scan line on camera ───────────────────────────────── */
+  .scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(79,142,247,0.8), transparent);
+    animation: scan-line 3s linear infinite;
+    pointer-events: none;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  .container-app {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  @media (max-width: 768px) {
+    .container-app {
+      padding: 0 16px;
+    }
+  }
+}

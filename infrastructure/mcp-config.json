@@ -1,0 +1,76 @@
+{
+  "name": "bicaralink-mcp",
+  "version": "1.0.0",
+  "description": "BicaraLink Antigravity MCP server for one-click Cloud Run deployment",
+  "transport": "stdio",
+  "commands": {
+    "deploy": {
+      "description": "Build and deploy the BicaraLink Flask API to Cloud Run",
+      "args": ["--project", "{project_id}", "--region", "{region}"],
+      "steps": [
+        {
+          "name": "Enable required APIs",
+          "command": "gcloud services enable run.googleapis.com bigquery.googleapis.com aiplatform.googleapis.com texttospeech.googleapis.com storage.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project={project_id}"
+        },
+        {
+          "name": "Create Artifact Registry repository",
+          "command": "gcloud artifacts repositories create bicaralink --repository-format=docker --location={region} --project={project_id} --quiet || true"
+        },
+        {
+          "name": "Submit Cloud Build",
+          "command": "gcloud builds submit --config=infrastructure/cloudbuild.yaml --project={project_id} ."
+        }
+      ]
+    },
+    "setup-bigquery": {
+      "description": "Create BigQuery dataset and translation_logs table",
+      "args": ["--project", "{project_id}"],
+      "steps": [
+        {
+          "name": "Create dataset",
+          "command": "bq mk --dataset {project_id}:bicaralink_impact || true"
+        },
+        {
+          "name": "Create translation_logs table",
+          "command": "bq mk --table {project_id}:bicaralink_impact.translation_logs session_id:STRING,timestamp:TIMESTAMP,word_count:INTEGER,confidence_score:FLOAT,gesture_type:STRING,duration_ms:INTEGER || true"
+        }
+      ]
+    },
+    "setup-storage": {
+      "description": "Create Cloud Storage bucket for temporary frame buffers",
+      "args": ["--project", "{project_id}", "--region", "{region}"],
+      "steps": [
+        {
+          "name": "Create frame buffer bucket",
+          "command": "gcloud storage buckets create gs://bicaralink-frames-{project_id} --location={region} --project={project_id} || true"
+        },
+        {
+          "name": "Set 60-second lifecycle",
+          "command": "gcloud storage buckets update gs://bicaralink-frames-{project_id} --lifecycle-file=infrastructure/lifecycle.json"
+        }
+      ]
+    },
+    "get-url": {
+      "description": "Get the deployed Cloud Run service URL",
+      "args": ["--project", "{project_id}", "--region", "{region}"],
+      "steps": [
+        {
+          "name": "Fetch service URL",
+          "command": "gcloud run services describe bicaralink-flask-api --region={region} --project={project_id} --format='value(status.url)'"
+        }
+      ]
+    }
+  },
+  "variables": {
+    "project_id": {
+      "description": "Google Cloud Project ID",
+      "default": "bicaralink-prod",
+      "required": true
+    },
+    "region": {
+      "description": "GCP Region",
+      "default": "asia-southeast1",
+      "required": false
+    }
+  }
+}
