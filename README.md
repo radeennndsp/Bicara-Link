@@ -45,7 +45,7 @@ BicaraLink adalah platform aksesibilitas cerdas yang dirancang untuk menjembatan
 
 ### 1. Kloning Repositori
 ```bash
-git clone https://github.com/username/BicaraLink.git
+git clone https://github.com/radeennndsp/BicaraLink.git
 cd BicaraLink
 ```
 
